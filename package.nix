@@ -2,8 +2,6 @@
   stdenv,
   qt6,
   cmake,
-  pkgs,
-  ctestCheckHook,
 }:
 
 stdenv.mkDerivation rec {
@@ -22,8 +20,6 @@ stdenv.mkDerivation rec {
     cmake
     qt6.wrapQtAppsHook
   ];
-
-  # cmakeBuildDir = "build";
 
   cmakeFlags =
     let
