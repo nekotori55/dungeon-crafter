@@ -42,6 +42,7 @@
           devShells.default = pkgs.mkShell {
             packages = with pkgs; [
               qtcreator
+              clang-tools
             ];
 
             inputsFrom = [ self'.packages.default ];

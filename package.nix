@@ -2,11 +2,16 @@
   stdenv,
   qt6,
   cmake,
+  pkgs,
+  ctestCheckHook,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation rec {
   pname = "dungeon-crafter";
   version = "1.0";
+  src = ./.;
+
+  strictDeps = true;
 
   buildInputs = [
     qt6.qtbase
@@ -18,9 +23,15 @@ stdenv.mkDerivation {
     qt6.wrapQtAppsHook
   ];
 
-  src = ./.;
+  # cmakeBuildDir = "build";
 
-  strictDeps = true;
+  cmakeFlags =
+    let
+      build_tests = if doCheck then "ON" else "OFF";
+    in
+    [
+      "-DBUILD_TESTING=${build_tests}"
+    ];
 
   # Manual wrapping
   dontWrapQtApps = true;
@@ -28,10 +39,17 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 dungeon-crafter-app -t "$out/share/dungeon-crafter"
-
-    makeQtWrapper "$out/share/dungeon-crafter/dungeon-crafter-app" "$out/bin/dungeon-crafter"
+    cmake --install . --prefix $out
+    mv "$out/bin/dungeon-crafter-app" "$out/bin/dungeon-crafter-unwrapped"
+    makeQtWrapper "$out/bin/dungeon-crafter-unwrapped" "$out/bin/dungeon-crafter"
 
     runHook postInstall
+  '';
+
+  # Tests
+  doCheck = true;
+
+  preCheck = ''
+    export QT_QPA_PLATFORM=offscreen
   '';
 }
