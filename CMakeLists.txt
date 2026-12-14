@@ -13,11 +13,11 @@ if (EXISTS "${CMAKE_CURRENT_LIST_DIR}/importedcontent/CMakeLists.txt")
     add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/importedcontent)
 endif()
 
-qt_add_executable(appdungeon_crafter
+qt_add_executable(dungeon_crafter
     main.cpp
 )
 
-qt_add_qml_module(appdungeon_crafter
+qt_add_qml_module(dungeon_crafter
     URI dungeon_crafter
     QML_FILES
         Main.qml
@@ -26,20 +26,23 @@ qt_add_qml_module(appdungeon_crafter
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
-set_target_properties(appdungeon_crafter PROPERTIES
+set_target_properties(dungeon_crafter PROPERTIES
 #    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appdungeon_crafter
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
     WIN32_EXECUTABLE TRUE
+    OUTPUT_NAME "dungeon-crafter-app"
 )
 
-target_link_libraries(appdungeon_crafter
+target_link_libraries(dungeon_crafter
     PRIVATE Qt6::Quick
 )
 
-install(TARGETS appdungeon_crafter
+install(TARGETS dungeon_crafter
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+

@@ -37,54 +37,36 @@
           # module parameters provide easy access to attributes of the same
           # system.
 
-          # Equivalent to  inputs'.nixpkgs.legacyPackages.hello;
-          # packages.default = pkgs.hello;
+          packages.default = pkgs.qt6Packages.callPackage ./package.nix { };
 
-          devShells.default =
-            let
-              qt-env =
-                with pkgs.qt6;
-                env "qt-env-${qtbase.version}" [
-                  qtdeclarative
-                ];
-            in
-            pkgs.mkShell {
-              packages = with pkgs; [
-                qtcreator
-              ];
+          devShells.default = pkgs.mkShell {
+            packages = with pkgs; [
+              qtcreator
+            ];
 
-              buildInputs = with pkgs; [
-                qt-env
-                qt6.qtbase
+            inputsFrom = [ self'.packages.default ];
 
-                cmake
-                gnumake
-                gcc
-                gdb
+            nativeBuildInputs = with pkgs; [
+              gdb
+            ];
 
-                # For shellhook
-                qt6.wrapQtAppsHook
-                makeWrapper
-                bashInteractive
-              ];
+            # shellHook = ''
+            #   #   echo "Entering Qt6 development environment"
 
-              shellHook = ''
-                echo "Entering Qt6 development environment"
+            #   #   # Set up Qt6 library paths for linking
+            #     export QT_PLUGIN_PATH="${pkgs.qt6.qtbase}/lib/qt-6/plugins"
+            #     export QML_IMPORT_PATH="${pkgs.qt6.qtdeclarative}/lib/qt-6/qml"
+            #   #   export QT_QPA_PLATFORM_PLUGIN_PATH="''${qt-env}/lib/qt-6/plugins/platforms"
 
-                # Set up Qt6 library paths for linking
-                export QT_PLUGIN_PATH="${qt-env}/lib/qt-6/plugins"
-                export QML_IMPORT_PATH="${qt-env}/lib/qt-6/qml"
-                export QT_QPA_PLATFORM_PLUGIN_PATH="${qt-env}/lib/qt-6/plugins/platforms"
+            #   #   # Additional Qt6 library paths
+            #     # export PKG_CONFIG_PATH="''${qt-env}/lib/pkgconfig:$PKG_CONFIG_PATH"
+            #     export QT_QPA_PLATFORM=wayland
 
-                # Additional Qt6 library paths
-                export PKG_CONFIG_PATH="${qt-env}/lib/pkgconfig:$PKG_CONFIG_PATH"
-                export QT_QPA_PLATFORM=wayland
-
-                bashdir=$(mktemp -d)
-                makeWrapper "$(type -p bash)" "$bashdir/bash" "''${qtWrapperArgs[@]}"
-                exec "$bashdir/bash"
-              '';
-            };
+            #   #   bashdir=$(mktemp -d)
+            #   #   makeWrapper "$(type -p bash)" "$bashdir/bash" "''${qtWrapperArgs[@]}"
+            #   #   exec "$bashdir/bash"
+            # '';
+          };
         };
       flake = {
         # The usual flake attributes can be defined here, including system-
