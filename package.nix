@@ -5,7 +5,7 @@
 }:
 
 stdenv.mkDerivation {
-  pname = "dungeon-crafter-app";
+  pname = "dungeon-crafter";
   version = "1.0";
 
   buildInputs = [
@@ -20,11 +20,18 @@ stdenv.mkDerivation {
 
   src = ./.;
 
+  strictDeps = true;
+
+  # Manual wrapping
+  dontWrapQtApps = true;
+
   installPhase = ''
-    mkdir -p $out/bin
-    cp -r * $out/bin/
-    # mv $out/bin/dungeon-crafter-app $out/bin/dungeon-crafter
-    chmod +x $out/bin/dungeon-crafter-app
-    # mv $out/bin/dungeon-crafter-app-wrapped $out/bin/dungeon-crafter-wrapped
+    runHook preInstall
+
+    install -Dm755 dungeon-crafter-app -t "$out/share/dungeon-crafter"
+
+    makeQtWrapper "$out/share/dungeon-crafter/dungeon-crafter-app" "$out/bin/dungeon-crafter"
+
+    runHook postInstall
   '';
 }

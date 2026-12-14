@@ -45,4 +45,3 @@ install(TARGETS dungeon_crafter
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
-
