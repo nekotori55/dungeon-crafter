@@ -49,23 +49,6 @@
             nativeBuildInputs = with pkgs; [
               gdb
             ];
-
-            # shellHook = ''
-            #   #   echo "Entering Qt6 development environment"
-
-            #   #   # Set up Qt6 library paths for linking
-            #     export QT_PLUGIN_PATH="${pkgs.qt6.qtbase}/lib/qt-6/plugins"
-            #     export QML_IMPORT_PATH="${pkgs.qt6.qtdeclarative}/lib/qt-6/qml"
-            #   #   export QT_QPA_PLATFORM_PLUGIN_PATH="''${qt-env}/lib/qt-6/plugins/platforms"
-
-            #   #   # Additional Qt6 library paths
-            #     # export PKG_CONFIG_PATH="''${qt-env}/lib/pkgconfig:$PKG_CONFIG_PATH"
-            #     export QT_QPA_PLATFORM=wayland
-
-            #   #   bashdir=$(mktemp -d)
-            #   #   makeWrapper "$(type -p bash)" "$bashdir/bash" "''${qtWrapperArgs[@]}"
-            #   #   exec "$bashdir/bash"
-            # '';
           };
         };
       flake = {
