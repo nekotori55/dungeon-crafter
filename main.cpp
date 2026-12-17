@@ -12,5 +12,5 @@ int main(int argc, char *argv[])
                      Qt::QueuedConnection);
     engine.loadFromModule("dungeon_crafter", "Main");
 
-    return QGuiApplication::exec(); test error
+    return QGuiApplication::exec();
 }
