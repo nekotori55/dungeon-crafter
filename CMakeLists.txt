@@ -5,8 +5,8 @@ project(dungeon_crafter VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Dependencies
-find_package(Qt6 REQUIRED COMPONENTS Quick Test)
-set(libs PRIVATE Qt6::Quick Qt6::Test)
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+set(libs PRIVATE Qt6::Quick)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
