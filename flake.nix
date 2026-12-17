@@ -88,11 +88,16 @@
               clang-tools
             ];
 
-            inputsFrom = [ self'.packages.windows ];
+            inputsFrom = [ self'.packages.default ];
 
             nativeBuildInputs = with pkgs; [
               gdb
             ];
+
+            shellHook = ''
+              export QML_IMPORT_PATH="${pkgs.qt6.qtdeclarative}/lib/qt-6/qml"
+              export QML2_IMPORT_PATH="${pkgs.qt6.qtdeclarative}/lib/qt-6/qml"
+            '';
           };
 
           devShells.windows = mingw.mkShell {
