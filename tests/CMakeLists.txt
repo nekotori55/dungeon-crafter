@@ -1,12 +1,16 @@
 find_package(Qt6 REQUIRED COMPONENTS Test)
 
-add_executable(tests
-    application_test.cpp
+enable_testing()
+
+set(CMAKE_AUTOMOC ON)
+
+add_executable(ExampleTest
+    ExampleTest.cpp
 )
+
+target_link_libraries(ExampleTest ${libs} Qt6::Test)
 
 add_test(
-    NAME ApplicationFunctionalTest
-    COMMAND tests
+    NAME ExampleTest
+    COMMAND ExampleTest
 )
-
-target_link_libraries(tests ${libs} Qt6::Test ${QT_LIBRARIES} ${QT_QTTEST_LIBRARY})
